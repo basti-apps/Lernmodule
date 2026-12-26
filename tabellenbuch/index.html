@@ -62,7 +62,7 @@ let filt='alle';
 const F=['alle',...Object.keys(FN)];
 function stats(){const n=Object.keys(done()).length,b=ls.g('tb-badges','{}');
  document.getElementById('cnt').textContent=n+'/'+TASKS.length;document.getElementById('bcnt').textContent=BAD.filter(x=>b[x[0]]).length+'/'+BAD.length;
- document.getElementById('badges').innerHTML=BAD.map(([k,t,cond])=>{const v=b[k];return `<div class="card badge${v?'':' off'}">${MEDAL({title:t,sub:'Tabellenbuch',color:k==='tb-profi'?'#d99a0b':'#0284c7',icon:k==='tb-profi'?'🏆':'🔎',on:!!v,name:v?(v.n||name()):'',date:v&&v.d})}<p>${v?`für <b>${esc(v.n||name()||'dich')}</b> am ${esc(v.d)}`:`noch offen: ${esc(cond)}`}</p></div>`}).join('')}
+ document.getElementById('badges').innerHTML=BAD.map(([k,t,cond])=>{const v=b[k];return `<div class="card badge${v?'':' off'}">${MEDAL({title:t,sub:'Tabellenbuch',color:k==='tb-profi'?'#d99a0b':'#0284c7',kind:k==='tb-profi'?'exam':'topic',on:!!v,name:v?(v.n||name()):'',date:v&&v.d})}<p>${v?`für <b>${esc(v.n||name()||'dich')}</b> am ${esc(v.d)}`:`noch offen: ${esc(cond)}`}</p></div>`}).join('')}
 function draw(){document.getElementById('chips').innerHTML=F.map(f=>`<button type="button" class="${f===filt?'on':''}" data-f="${f}">${f==='alle'?'Alle':FN[f]}</button>`).join('');
  document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
  const g=document.getElementById('grid');g.innerHTML=TASKS.filter(t=>filt==='alle'||t.f.includes(filt)).map(card).join('');bind(g,stats);stats()}
