@@ -205,6 +205,7 @@ dialog.big .medal{max-width:300px}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <link rel="stylesheet" href="../theme.css">
+<script src="../badge.js"></script>
 
 <footer><div class="wrap">Lernmodule für die Berufsschule · LF 1 Fertigung mit handgeführten Werkzeugen · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude · <a href="../impressum/">Impressum und Datenschutz</a></small></div></footer>
 
@@ -470,18 +471,8 @@ const BADGES=[['quiz-einteilung','Werkstoffgruppen','LF 1 · Thema 1','#12505f']
 ['quiz-eigenschaften','Eigenschaften','LF 1 · Thema 3','#1d7a46'],['quiz-kerbschlag','Kerbschlag','LF 1 · Thema 4','#b3261e'],
 ['spiel-sortieren','Regal-Profi','LF 1 · Spiel','#7a5ea8'],['spiel-sortieren2',"Eigenschaften-Profi","LF 1 · Spiel",'#c77d16'],['spiel-oel','Dichte-Detektiv','LF 1 · Spiel','#3d8a4f'],['spiel-mathe','Rechen-Blitz','LF 1 · Spiel','#2f6f8f'],['pruefung','Prüfung bestanden','LF 1 · Prüfung','#f26b1d']];
 function medal(k){
- const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
- const long=m[1].length>15;
- return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
- <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
- <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
- <text x="110" y="62" text-anchor="middle" font-family="Archivo,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
- <text x="110" y="98" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
- ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
- <text x="110" y="134" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
- <text x="110" y="155" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
- :`<text x="110" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
- </svg>`;
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,nm=on?(b.n||store.name()):'';
+ return MEDAL({title:m[1],sub:m[2],color:m[3],on,name:nm,date:on&&b.d,grade:on&&b.g?String(b.g).split(' ')[0]:''});
 }
 const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
 function fillSlots(root){
