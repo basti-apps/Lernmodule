@@ -1,6 +1,6 @@
 /* Service Worker: macht die Lernmodule offline nutzbar */
-const CACHE='lernmodule-202612271110';
-const PRECACHE=["./", "./app/", "./deutsch/", "./ethik/", "./fachpraxis/", "./impressum/", "./info/", "./lernkarten/", "./lernstand/", "./lesen/", "./lf1/", "./lf2/", "./lf3/", "./lf4/", "./pug/", "./tabellenbuch/", "./tz/", "./theme.css", "./nav.js", "./badge.js", "./tb.js", "./hm.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-48.png"];
+const CACHE='lernmodule-202612271139';
+const PRECACHE=["./", "./app/", "./deutsch/", "./ethik/", "./fachpraxis/", "./impressum/", "./info/", "./lernkarten/", "./lernstand/", "./lesen/", "./lf1/", "./lf2/", "./lf3/", "./lf4/", "./pug/", "./tabellenbuch/", "./tz/", "./theme.css", "./glut.css", "./game.js", "./fonts/archivo-400.woff2", "./fonts/archivo-500.woff2", "./fonts/archivo-600.woff2", "./fonts/archivo-700.woff2", "./fonts/archivo-800.woff2", "./fonts/archivo-black.woff2", "./nav.js", "./badge.js", "./tb.js", "./hm.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-48.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('lernmodule-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -45,18 +45,18 @@ function sol(t){return `<div class="box"><b>✅ ${esc(t.e)}</b>${t.p?`<br><span 
 function bind(root,onChange){
  root.querySelectorAll('.tbtask').forEach(el=>{const t=TASKS.find(x=>x.id===el.dataset.id);let tries=0;const inp=el.querySelector('input'),fb=el.querySelector('.tbfb');
   const go=()=>{const v=parse(inp.value);if(v===null){fb.innerHTML='<p class="note">Gib eine Zahl ein, zum Beispiel 0,25.</p>';return}
-   if(Math.abs(v-t.a)<=t.tol+1e-9){const d=done();d[t.id]=1;ls.s('tb-done',d);const nb=check();fb.innerHTML=sol(t)+(nb?`<div class="box p"><b>🏅 Neues Abzeichen: ${esc(BAD.find(b=>b[0]===nb)[1])}</b></div>`:'');el.classList.add('tbok');onChange&&onChange()}
+   if(Math.abs(v-t.a)<=t.tol+1e-9){const d=done(),neu=!d[t.id];d[t.id]=1;ls.s('tb-done',d);const nb=check();if(window.GAME){if(nb)GAME.badge(nb);else if(neu)GAME.add(15,'Tabellenbuch')}fb.innerHTML=sol(t)+(nb?`<div class="box p"><b>🏅 Neues Abzeichen: ${esc(BAD.find(b=>b[0]===nb)[1])}</b></div>`:'');el.classList.add('tbok');onChange&&onChange()}
    else{tries++;fb.innerHTML=`<p class="note">❌ Noch nicht. ${tries>=2?`<button class="tbshow" type="button">Lösung zeigen</button>`:'Schau noch einmal genau in die Zeile und die Spalte.'}</p>`;
     const sb=fb.querySelector('.tbshow');if(sb)sb.onclick=()=>{fb.innerHTML=sol(t).replace('✅','👀')+'<p class="note">Zählt nicht als gelöst. Versuch es später noch einmal ohne Hilfe.</p>'}}};
   el.querySelector('.tbcheck').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
   el.querySelector('.tbhint').onclick=e=>{e.target.outerHTML=`<p class="note tbhinttxt">💡 ${esc(t.hint)}</p>`}})}
 const CSS=`.tbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.tbtask{display:flex;flex-direction:column;gap:10px}.tbtask::before{content:"📘";display:block;font-size:36px;line-height:1}.tbtask.tbok::before{content:"✅"}
+.tbtask{display:flex;flex-direction:column;gap:10px}.tbtask::before{content:none}
 .tbtask h3{font-size:19px!important;line-height:1.35}.tbhead{display:flex;flex-wrap:wrap;gap:6px}.tbhead .tag::before{content:none!important}
-.tbkey{margin:0}.kw{color:#38bdf8;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:1px 8px;white-space:nowrap}
-.tbrow{display:flex;gap:8px;align-items:center}.tbrow input{flex:1;min-width:0;padding:11px 12px;font-size:17px}.tbu{color:#94a3b8;min-width:2ch}
+.tbkey{margin:0}.kw{color:#FF8A3D;background:#0A0A0B;border:1px solid #34373C;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.tbrow{display:flex;gap:8px;align-items:center}.tbrow input{flex:1;min-width:0;padding:11px 12px;font-size:17px}.tbu{color:#A8A49C;min-width:2ch}
 .tbtask .btn.tbcheck{width:auto;margin:0}.tbtask .btn.tbcheck::after{content:none}
-.tbhint,.tbshow{background:none;border:0;color:#94a3b8;text-decoration:underline;cursor:pointer;padding:4px 0;font:inherit;text-align:left}
+.tbhint,.tbshow{background:none;border:0;color:#A8A49C;text-decoration:underline;cursor:pointer;padding:4px 0;font:inherit;text-align:left}
 .tbok .tbrow,.tbok .tbhint,.tbok .tbhinttxt{display:none}.tbfb .box{margin:0}.tbfb p{margin:0}`;
 function style(){if(!document.getElementById('tbcss')){const s=document.createElement('style');s.id='tbcss';s.textContent=CSS;document.head.appendChild(s)}}
 window.TB={TASKS,BAD,FN,card,bind,done,style,check,name,today,esc,ls};

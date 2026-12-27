@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.qrep{color:#fbbf24;font-weight:700}.qrev{text-align:left;margin:22px auto;max-width:620px}.qrev h3{margin:0 0 10px}.qrw{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px 14px;margin:8px 0}.qrw p{margin:0}.qrw .qra{color:#4ade80;margin-top:4px;font-weight:600}.qrn{color:#94a3b8;font-size:15px}
+.qrep{color:#fbbf24;font-weight:700}.qrev{text-align:left;margin:22px auto;max-width:620px}.qrev h3{margin:0 0 10px}.qrw{background:#1A1C1F;border:1px solid #34373C;border-radius:12px;padding:10px 14px;margin:8px 0}.qrw p{margin:0}.qrw .qra{color:#4ade80;margin-top:4px;font-weight:600}.qrn{color:#A8A49C;font-size:15px}
 </style>
 </head>
 <body class="fach" data-fach="lf1">
@@ -206,6 +206,8 @@ dialog.big .medal{max-width:300px}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../glut.css">
+<script src="../game.js" defer></script>
 <script src="../badge.js"></script>
 
 <footer><div class="wrap">Lernmodule für die Berufsschule · LF 1 Fertigung mit handgeführten Werkzeugen · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude · <a href="../impressum/">Impressum und Datenschutz</a></small></div></footer>
@@ -218,7 +220,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem('lf1-badges')||'{}
   name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
   setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('lf1-badges',JSON.stringify(b))}catch(e){}},
   info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
-  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;if(!old&&window.GAME)GAME.badge(k);const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
 const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -583,7 +585,7 @@ function runQuiz(el,pool,key,title){
   el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{sel=b;el.querySelectorAll('.opts button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});chk.disabled=false});
   chk.onclick=()=>{if(!sel)return;const b=sel;
    const j=+b.dataset.j,ok=j===q.a;if(ok)score++;else wrong.push(q);
-   const s=st[q.k]||{w:0,r:0};if(ok){s.r++;s.m=0}else{s.w++;s.m=1}st[q.k]=s;save();
+   const s=st[q.k]||{w:0,r:0};if(ok){s.r++;s.m=0;window.GAME&&GAME.add(10)}else{s.w++;s.m=1}st[q.k]=s;save();
    el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
    el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${fx(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
    el.querySelectorAll('.opts button').forEach(x=>x.classList.remove('sel'));const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};};

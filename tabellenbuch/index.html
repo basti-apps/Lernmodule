@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,8 +21,8 @@ header.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-s
 header.top nav{display:flex;gap:4px;flex-wrap:wrap}header.top nav a{text-decoration:none;font-weight:600}
 .lead{max-width:70ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.chips button{font:inherit;font-weight:600;border-radius:999px;padding:8px 16px;border:2px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer}
-.chips button.on{border-color:#38bdf8;color:#38bdf8}
+.chips button{font:inherit;font-weight:600;border-radius:6px;padding:8px 16px;border:2px solid #34373C;background:#1A1C1F;color:#D6D2CA;cursor:pointer}
+.chips button.on{border-color:#FF8A3D;color:#FF8A3D}
 .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.meta>div{display:flex;flex-direction:column}
 .meta b{font-size:30px;line-height:1.1}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
@@ -31,6 +31,8 @@ header.top nav{display:flex;gap:4px;flex-wrap:wrap}header.top nav a{text-decorat
 footer{padding:28px 0;margin-top:30px;font-size:14px}
 </style>
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../glut.css">
+<script src="../game.js" defer></script>
 <script src="../badge.js"></script>
 </head>
 <body class="fach" data-fach="tabellenbuch">
@@ -62,7 +64,7 @@ let filt='alle';
 const F=['alle',...Object.keys(FN)];
 function stats(){const n=Object.keys(done()).length,b=ls.g('tb-badges','{}');
  document.getElementById('cnt').textContent=n+'/'+TASKS.length;document.getElementById('bcnt').textContent=BAD.filter(x=>b[x[0]]).length+'/'+BAD.length;
- document.getElementById('badges').innerHTML=BAD.map(([k,t,cond])=>{const v=b[k];return `<div class="card badge${v?'':' off'}">${MEDAL({title:t,sub:'Tabellenbuch',color:k==='tb-profi'?'#d99a0b':'#0284c7',kind:k==='tb-profi'?'exam':'topic',on:!!v,name:v?(v.n||name()):'',date:v&&v.d})}<p>${v?`für <b>${esc(v.n||name()||'dich')}</b> am ${esc(v.d)}`:`noch offen: ${esc(cond)}`}</p></div>`}).join('')}
+ document.getElementById('badges').innerHTML=BAD.map(([k,t,cond])=>{const v=b[k];return `<div class="card badge${v?'':' off'}">${MEDAL({title:t,sub:'Tabellenbuch',color:k==='tb-profi'?'#d99a0b':'#FF6A1A',kind:k==='tb-profi'?'exam':'topic',on:!!v,name:v?(v.n||name()):'',date:v&&v.d})}<p>${v?`für <b>${esc(v.n||name()||'dich')}</b> am ${esc(v.d)}`:`noch offen: ${esc(cond)}`}</p></div>`}).join('')}
 function draw(){document.getElementById('chips').innerHTML=F.map(f=>`<button type="button" class="${f===filt?'on':''}" data-f="${f}">${f==='alle'?'Alle':FN[f]}</button>`).join('');
  document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
  const g=document.getElementById('grid');g.innerHTML=TASKS.filter(t=>filt==='alle'||t.f.includes(filt)).map(card).join('');bind(g,stats);stats()}

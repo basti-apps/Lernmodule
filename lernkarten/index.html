@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,51 +21,53 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 header.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
 main{padding:28px 0 40px}
 h1{margin:0 0 6px}
-.hint{color:#94a3b8;font-size:15px;margin:0}
-.lk-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#1e293b;border:2px solid #334155;border-radius:20px;padding:20px 22px;margin:18px 0}
-.lk-hero .lk-big{font-size:56px;font-weight:800;line-height:1;color:#38bdf8}
-.lk-hero .lbl{color:#cbd5e1;font-size:15px}
+.hint{color:#A8A49C;font-size:15px;margin:0}
+.lk-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#1A1C1F;border:2px solid #34373C;border-radius:6px;padding:20px 22px;margin:18px 0}
+.lk-hero .lk-big{font-size:56px;font-weight:800;line-height:1;color:#FF8A3D}
+.lk-hero .lbl{color:#D6D2CA;font-size:15px}
 .lk-hero .go{margin-left:auto}
 .lk-boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
-.lk-boxes div{background:#1e293b;border:2px solid #334155;border-radius:14px;padding:10px 8px;text-align:center}
-.lk-boxes b{display:block;font-size:24px;color:#f8fafc;line-height:1.1}
-.lk-boxes span{font-size:12px;color:#94a3b8}
+.lk-boxes div{background:#1A1C1F;border:2px solid #34373C;border-radius:6px;padding:10px 8px;text-align:center}
+.lk-boxes b{display:block;font-size:24px;color:#F4F1EC;line-height:1.1}
+.lk-boxes span{font-size:12px;color:#A8A49C}
 @media(max-width:560px){.lk-boxes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lk-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
-.lk-chip{border:2px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600;cursor:pointer}
-.lk-chip[aria-pressed=true]{background:#0ea5e9;border-color:#0ea5e9;color:#04131d}
+.lk-chip{border:2px solid #34373C;background:#1A1C1F;color:#EAE6DF;border-radius:6px;padding:7px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.lk-chip[aria-pressed=true]{background:#FF6A1A;border-color:#FF6A1A;color:#04131d}
 .lk-chip small{font-weight:400;opacity:.85}
-.lk-sync{background:#1e293b;border:2px solid #334155;border-radius:16px;padding:14px 18px;margin-top:18px}
-.lk-sync h2{font-size:18px;margin:0 0 4px;color:#f8fafc}
+.lk-sync{background:#1A1C1F;border:2px solid #34373C;border-radius:6px;padding:14px 18px;margin-top:18px}
+.lk-sync h2{font-size:18px;margin:0 0 4px;color:#F4F1EC}
 .lk-sync form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.lk-sync input{flex:1 1 200px;height:46px;border-radius:10px;border:2px solid #334155;background:#0f172a;color:#f8fafc;padding:0 12px;font-size:16px}
-#syncState{font-size:14px;color:#94a3b8;margin-top:8px}
+.lk-sync input{flex:1 1 200px;height:46px;border-radius:10px;border:2px solid #34373C;background:#0A0A0B;color:#F4F1EC;padding:0 12px;font-size:16px}
+#syncState{font-size:14px;color:#A8A49C;margin-top:8px}
 /* Lernansicht */
 #study{max-width:680px;margin:0 auto}
 .lk-sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.lk-prog{height:8px;border-radius:99px;background:#0f172a;border:1px solid #334155;overflow:hidden;margin-bottom:16px}
-.lk-prog i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22c55e);transition:width .3s}
+.lk-prog{height:8px;border-radius:99px;background:#0A0A0B;border:1px solid #34373C;overflow:hidden;margin-bottom:16px}
+.lk-prog i{display:block;height:100%;background:linear-gradient(90deg,#FF6A1A,#22c55e);transition:width .3s}
 .lk-fc{perspective:1400px;cursor:pointer}
 .lk-fcin{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
 .lk-fc.flip .lk-fcin{transform:rotateY(180deg)}
-.lk-side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;border:2px solid #334155}
-.lk-front{background:linear-gradient(160deg,#1e3a5f,#1e293b)}
-.lk-back{background:linear-gradient(160deg,#14532d,#1e293b);transform:rotateY(180deg);overflow:auto}
-.lk-tag{font-size:13px;color:#cbd5e1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.lk-tag b{background:#0f172a;border:1px solid #334155;border-radius:999px;padding:2px 10px;color:#e2e8f0}
-.qtxt{font-size:clamp(20px,3.6vw,26px);font-weight:700;color:#f8fafc;margin:auto 0;line-height:1.3}
+.lk-side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;border:2px solid #34373C}
+.lk-front{background:linear-gradient(160deg,#1e3a5f,#1A1C1F)}
+.lk-back{background:linear-gradient(160deg,#14532d,#1A1C1F);transform:rotateY(180deg);overflow:auto}
+.lk-tag{font-size:13px;color:#D6D2CA;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lk-tag b{background:#0A0A0B;border:1px solid #34373C;border-radius:6px;padding:2px 10px;color:#EAE6DF}
+.qtxt{font-size:clamp(20px,3.6vw,26px);font-weight:700;color:#F4F1EC;margin:auto 0;line-height:1.3}
 .atxt{font-size:clamp(20px,3.4vw,24px);font-weight:700;color:#bbf7d0;line-height:1.3}
-.etxt{font-size:16px;color:#e2e8f0;line-height:1.45}
-.tap{font-size:13px;color:#94a3b8;text-align:center}
+.etxt{font-size:16px;color:#EAE6DF;line-height:1.45}
+.tap{font-size:13px;color:#A8A49C;text-align:center}
 .lk-rate{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.lk-rate button{height:58px;border-radius:14px;border:0;font-size:18px;font-weight:700;cursor:pointer}
+.lk-rate button{height:58px;border-radius:6px;border:0;font-size:18px;font-weight:700;cursor:pointer}
 .r-no{background:#fca5a5;color:#3b0a0a}
 .r-yes{background:#86efac;color:#052e14}
-.lk-done{text-align:center;background:#1e293b;border:2px solid #334155;border-radius:20px;padding:28px 20px}
+.lk-done{text-align:center;background:#1A1C1F;border:2px solid #34373C;border-radius:6px;padding:28px 20px}
 .lk-done .lk-big{font-size:54px}
 footer{padding:28px 0;font-size:14px}
 </style>
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../glut.css">
+<script src="../game.js" defer></script>
 </head>
 <body class="fach" data-fach="lernkarten">
 <header class="top"><div class="wrap"><a class="logo" href="../"><i></i>Lernmodule</a></div></header>

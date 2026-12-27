@@ -5,7 +5,7 @@
 <script>try{if(!localStorage.getItem('info-seen')&&!/[?&]start/.test(location.search))location.replace('info/')}catch(e){}</script>
 
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernmodule</title>
-<meta name="claude:search" content="Übersichtsseite mit Lernmodulen für die Berufsschule, sortiert nach Fächern und Lernfeldern. Jedes Fach öffnet einen eigenen Bereich mit Themen, Quiz, Prüfungssimulation, Spielen und Abzeichen. Industrielles Design in Petrol und Signalorange.">
+<meta name="claude:search" content="Übersichtsseite mit Lernmodulen für die Berufsschule, sortiert nach Fächern und Lernfeldern. Jedes Fach öffnet einen eigenen Bereich mit Themen, Quiz, Prüfungssimulation, Spielen und Abzeichen. Design Glut: schwarz mit glühendem Orange, Level, XP und Lernpfad.">
 
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d}
@@ -28,51 +28,113 @@ h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.05;margin
 body.hub .hubcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}body.hub .hubcta .btn{width:auto}
 </style>
 </head>
-<body class="hub" data-fach="hub">
-
-<style>
-header{background:var(--pet);color:#fff;padding:22px 0 40px}
-.top{display:flex;align-items:center;gap:10px;font:700 22px "Archivo Narrow",sans-serif;margin-bottom:34px}
-.top i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
-header h1{font-size:clamp(38px,7vw,60px)}
-header p{font-size:18px;color:#d8e8ec;max-width:36em;margin:0}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
-.stats b{display:block;font:700 36px "Archivo Narrow",sans-serif;color:var(--acc)}
-.stats span{font-size:14px;color:#cfe1e6}
-</style>
-<header><div class="wrap">
-  <div class="top"><i></i>Lernmodule</div>
-  <h1>Lernen für die Berufsschule</h1>
-  <p>Wähle ein Fach. Jedes Fach hat Themen mit Komplett- und Kompakt-Version, Quiz, eine Prüfungssimulation und Lernspiele. Für jedes geschaffte Modul gibt es ein Abzeichen mit deinem Namen.</p>
-  <div class="stats"><div><b id="nf"></b><span>Fächer</span></div><div><b id="nb"></b><span>Abzeichen gesammelt</span></div></div>
-  <div class="hubcta"><a class="btn" href="lernkarten/">🃏 Lernkarten</a><a class="btn ghost" href="lernstand/">📊 Mein Lernstand</a><a class="btn ghost" href="info/">ℹ️ So funktioniert’s</a><a class="btn ghost" href="app/">📲 Als App installieren</a></div>
-</div></header>
-
-<style>
-.sec{padding:34px 0 50px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card .band{background:var(--c);color:#fff;padding:18px}
-.card .band small{font-weight:600;opacity:.9}
-.card .band h2{font-size:32px;margin:4px 0 0}
-.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card p{margin:0;color:var(--mute)}
-.card ul{margin:0;padding-left:18px}
-.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--acc)}
-.meta{font-size:14px;color:var(--mute);font-weight:600}
-.card.soon{opacity:.7}
-.card.soon .btn{background:var(--line);color:var(--mute);pointer-events:none}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
-</style>
+<body class="hub g" data-fach="hub">
 <link rel="stylesheet" href="theme.css">
-<main class="sec"><div class="wrap">
-  <h2 style="font-size:36px">Fächer</h2>
-  <div id="grid"></div>
+<link rel="stylesheet" href="glut.css">
+<script src="game.js" defer></script>
+<style>
+body.g{display:flex;flex-direction:column;min-height:100vh}
+.g .wrap{max-width:1120px;margin:0 auto;padding:0 18px;width:100%;box-sizing:border-box}
+.g main{padding:22px 0 50px}
+.pl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative}
+.plate{background-color:#1A1C1F;background-image:var(--plate);border:1px solid var(--line);border-radius:6px}
+.pl{padding:16px 18px}
+.hex{width:58px;height:64px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px rgba(255,106,26,.55))}
+.hex svg{position:absolute;inset:0}.hex b{position:relative;font:400 26px "Archivo Black",sans-serif;color:#0A0A0B}
+.lvl{flex:1 1 220px;display:flex;flex-direction:column;gap:7px}
+.lvl .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lvl .t b{font:400 20px "Archivo Black",sans-serif;color:var(--ink)}.lvl .t span{font-size:14px;color:var(--mute)}
+.xpb{height:9px;border-radius:5px;background:#2A2D31;overflow:hidden}.xpb i{display:block;height:100%;border-radius:5px;background:#FFC24D;box-shadow:0 0 10px rgba(255,194,77,.6)}
+.st{display:flex;gap:18px;flex:0 0 auto}
+.st div{display:flex;flex-direction:column;align-items:center;min-width:56px}
+.st b{font:400 22px "Archivo Black",sans-serif;display:flex;align-items:center;gap:5px;color:var(--ink)}.st b span{font:inherit;color:inherit}.st div>span{font-size:13px;color:var(--mute)}
+.st .f b{color:#FF8A3D}.st .x b{color:#FFC24D}.st .m b{color:var(--ink)}
+.hl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:760px){.hl{grid-template-columns:1fr}}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.cont:hover{border-color:#FF6A1A}
+.cont small{display:block;color:var(--mute);font-size:13px}.cont b{font:400 26px "Archivo Black",sans-serif;display:block;line-height:1.1}
+.play{width:52px;height:52px;flex:none;border-radius:50%;background:#FF6A1A;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,106,26,.55)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quick a{display:flex;align-items:center;gap:10px;padding:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;min-height:44px;box-sizing:border-box}
+.quick a:hover{border-color:#FF6A1A}.quick .e{font-size:20px}
+.g h2.sh{font-size:24px;margin:34px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.g h2.sh small{font:500 14px Archivo,sans-serif;color:var(--mute);letter-spacing:0}
+@media(max-width:600px){.g h2.sh small.hint{display:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:#111214;color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-selected="true"]{background:#FF6A1A;border-color:#FF6A1A;color:#0A0A0B}
+.pathbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:760px){.pathbox{grid-template-columns:1fr}}
+.pinfo h3{font:400 30px "Archivo Black",sans-serif!important;color:var(--ink)!important;margin:6px 0 4px;letter-spacing:-.5px}
+.pinfo p{margin:0 0 14px;color:var(--mute)}
+.pinfo .btn{display:inline-flex}
+.path{position:relative;width:340px;max-width:100%;margin:0 auto}
+.path svg.ln{position:absolute;inset:0;overflow:visible}
+.node{position:absolute;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.nd{width:64px;height:64px;flex:none;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background-color:#1A1C1F;background-image:var(--plate);border:1px solid var(--line);font:400 20px "Archivo Black",sans-serif;color:#7E838B}
+.node.done .nd{border:2px solid #FF6A1A;color:#FF6A1A}
+.node.now .nd{width:84px;height:84px;background:#FF6A1A;border:0;box-shadow:0 0 0 8px rgba(255,106,26,.18),0 0 36px rgba(255,106,26,.6)}
+.node.ex .nd{border-radius:8px;border-color:#5A4A2A}
+.node.ex.done .nd{border:2px solid #FFC24D}
+.nl{display:flex;flex-direction:column;max-width:150px}
+.node.rt{flex-direction:row-reverse;text-align:right}
+.nl b{font-size:15px;line-height:1.2}.nl span{font-size:12px;color:var(--mute);font-weight:600}
+.node.now .nl b{font:400 18px "Archivo Black",sans-serif}.node.now .nl span{color:#FFC24D}
+.node.ex .nl b{color:#FFC24D}
+.node:hover .nd,.node:focus-visible .nd{border-color:#FF6A1A}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.sb{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:64px;box-sizing:border-box}
+.sb:hover{border-color:#FF6A1A}
+.sb .n{font:400 22px "Archivo Black",sans-serif;width:38px;flex:none;color:#7E838B}
+.sb.on .n{color:#FF6A1A}
+.sb .tx{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.sb .tx b{font-size:15px;line-height:1.2}
+.sb .tx small{font-size:12px;color:var(--mute);font-weight:600}
+.sb .pg{height:4px;border-radius:2px;background:#2A2D31;overflow:hidden}.sb .pg i{display:block;height:100%;background:#FF6A1A}
+.g footer{margin-top:auto;padding:22px 0;font-size:14px}
+</style>
+<main><div class="wrap">
+  <section class="pl plate" aria-label="Dein Level">
+    <span class="hex"><svg width="58" height="64" viewBox="0 0 54 60" aria-hidden="true"><path d="M27 2l23 13v30L27 58 4 45V15z" fill="#FF6A1A"/></svg><b id="lv">1</b></span>
+    <div class="lvl"><div class="t"><b id="ln">Neuling</b><span id="lx">0 / 100 XP</span></div><div class="xpb"><i id="lb" style="width:0"></i></div></div>
+    <div class="st">
+      <div class="f"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="#FF6A1A" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><span id="sk">0</span></b><span>Tage Serie</span></div>
+      <div class="x"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC24D" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span id="xp">0</span></b><span>XP</span></div>
+      <div class="m"><b id="nb">0</b><span>Abzeichen</span></div>
+    </div>
+  </section>
+
+  <div class="hl">
+    <a class="cont plate" id="cont" href="lf1/"><span><small id="cs">Los geht’s · LF 1</small><b id="ct">Einteilung der Werkstoffe</b></span>
+      <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0A0A0B"><path d="M8 5v14l11-7z"/></svg></span></a>
+    <div class="quick">
+      <a class="plate" href="lernkarten/"><span class="e">🃏</span>Lernkarten</a>
+      <a class="plate" href="tabellenbuch/"><span class="e">📘</span>Tabellenbuch</a>
+      <a class="plate" href="lesen/"><span class="e">📖</span>Nur lesen</a>
+      <a class="plate" href="lernstand/"><span class="e">📊</span>Lernstand</a>
+    </div>
+  </div>
+
+  <h2 class="sh">Lernpfad <small class="hint">Erledigte Themen glühen, das empfohlene ist groß</small></h2>
+  <div class="chips" id="chips" role="tablist" aria-label="Fach wählen"></div>
+  <div class="pathbox">
+    <div class="pinfo" id="pinfo"></div>
+    <div class="path" id="path"></div>
+  </div>
+
+  <h2 class="sh">Alle Fächer <small id="nf"></small></h2>
+  <div class="sgrid" id="grid"></div>
+
+  <h2 class="sh">Mehr</h2>
+  <div class="quick" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+    <a class="plate" href="info/"><span class="e">ℹ️</span>So funktioniert’s</a>
+    <a class="plate" href="app/"><span class="e">📲</span>Als App installieren</a>
+  </div>
 </div></main>
 
 <footer><div class="wrap">Lernmodule für die Berufsschule. Firmen, Maschinen und Hersteller in den Aufgaben sind fiktiv.<br><small>Erstellt von Bastian Peuntinger mit Claude · <a href="impressum/">Impressum und Datenschutz</a></small></div></footer>
-
+<script src="nav.js"></script>
 <script>
 {
 const F=[
@@ -103,27 +165,59 @@ const F=[
  {id:'pug',href:'pug/',area:'Allgemeinbildung',title:'Politik und Gesellschaft',c:'#3d8a4f',key:'pug-badges',total:9,
   desc:'Duales System, Ausbildungsvertrag, Rechte und Pflichten und Jugendarbeitsschutz.',
   topics:['Das duale Ausbildungssystem','Der Ausbildungsvertrag','Rechte und Pflichten (BBiG)','Jugendarbeitsschutzgesetz'],extra:'Prüfungssimulation · 4 Spiele'},
- {id:'lk',href:'lernkarten/',area:'Fächerübergreifend',title:'Lernkarten',c:'#0ea5e9',
+ {id:'lk',href:'lernkarten/',area:'Fächerübergreifend',title:'Lernkarten',c:'#FF6A1A',
   desc:'Karteikarten aus allen Fächern. Was du nicht weißt, kommt öfter dran. Mit Lern-Code auf iPad und iPhone gleich.',
   topics:['Alle Lernfelder und Fächer','Frage lesen, umdrehen, bewerten','Jeden Tag die fälligen Karten'],extra:'297 Karten · 5 Lernstufen'},
- {id:'tb',href:'tabellenbuch/',area:'Fächerübergreifend',title:'Tabellenbuch-Rallye',c:'#0284c7',key:'tb-badges',total:2,
+ {id:'tb',href:'tabellenbuch/',area:'Fächerübergreifend',title:'Tabellenbuch-Rallye',c:'#FF6A1A',key:'tb-badges',total:2,
   desc:'Werte im Tabellenbuch Metall finden. Nur mit dem Stichwort fürs Sachwortverzeichnis, ohne Seitenzahl.',
   topics:['Reibungszahlen','ISO- und Allgemeintoleranzen','Dichte und Streckgrenze','Gewinde und Biegen','Papierformate und Projektion'],extra:'19 Aufgaben · 2 Abzeichen'},
 ];
-const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
-let sum=0;
-const card=f=>{
- const n=f.key?got(f.key):0;sum+=n;
- return `<div class="card${f.soon?' soon':''}" style="--c:${f.c}"><div class="band"><small>${f.area}</small><h2>${f.title}</h2></div>
- <div class="body"><p>${f.desc}</p><ul>${f.topics.map(t=>`<li>${t}</li>`).join('')}</ul><div class="meta">${f.extra}</div>
- ${f.total?`<div class="meta">Abzeichen: ${n} von ${f.total}</div><div class="prog"><i style="width:${n/f.total*100}%"></i></div>`:''}
- ${f.soon?'<span class="btn">Bald verfügbar</span>':`<a class="btn" href="${f.href}">Fach öffnen</a>`}</div></div>`};
-const GRP=[['Lernfelder',['lf1','lf2','lf3','lf4']],['Praxis und Zeichnen',['fachpraxis','tz']],['Allgemeinbildung',['deutsch','ethik','pug']],['Extras',['lk','tb']]];
-document.getElementById('grid').innerHTML=GRP.map(([g,ids])=>`<h3 class="grp">${g}</h3><div class="grid">${F.filter(f=>ids.includes(f.id)).map(card).join('')}</div>`).join('');
-document.getElementById('nf').textContent=F.filter(f=>!f.soon&&!['tb','lk'].includes(f.id)).length;
-document.getElementById('nb').textContent=sum;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
+const SUBJ=F.filter(f=>f.key&&f.id!=='tb');
+function render(){
+ const S=window.LM_S||{},G=window.GAME;
+ let sum=0;F.forEach(f=>{if(f.key){const b=B(f.key);sum+=Object.keys(b).filter(x=>b[x]).length}});
+ if(G){const g=G.get(),L=G.level(g.xp);
+  lv.textContent=L.lvl;ln.textContent=L.name;lx.textContent=L.cur+' / '+L.need+' XP';lb.style.width=L.pct+'%';sk.textContent=G.streak();xp.textContent=g.xp.toLocaleString('de-DE')}
+ nb.textContent=sum;
+ // Weiter lernen
+ const last=G&&G.last();
+ if(last&&S[last.f]){cont.href=last.f+'/#'+last.id;cs.textContent='Weiter · '+S[last.f].s;ct.textContent=last.title}
+ else{const f=SUBJ.find(f=>{const b=B(f.key);return S[f.id]&&S[f.id].top.some(t=>!b['quiz-'+t[0]])})||SUBJ[0],b=B(f.key),t=S[f.id].top.find(t=>!b['quiz-'+t[0]])||S[f.id].top[0];
+  cont.href=f.id+'/#'+t[0];cs.textContent='Los geht’s · '+S[f.id].s;ct.textContent=t[1]}
+ // Fächer
+ nf.textContent=SUBJ.length+' Fächer';
+ grid.innerHTML=SUBJ.map((f,i)=>{const b=B(f.key),n=Object.keys(b).filter(x=>b[x]).length;
+  return `<a class="sb plate${n?' on':''}" href="${f.href}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="tx"><b>${esc(f.title)}</b><small>${esc(f.area)} · ${n} von ${f.total} Abzeichen</small><span class="pg"><i style="width:${n/f.total*100}%"></i></span></span></a>`}).join('');
+ // Lernpfad
+ let sel;try{sel=localStorage.getItem('lm-path')}catch(e){}
+ if(!S[sel])sel=last&&S[last.f]?last.f:'lf1';
+ chips.innerHTML=SUBJ.map(f=>`<button type="button" role="tab" aria-selected="${f.id===sel}" data-f="${f.id}">${esc(S[f.id]?S[f.id].s:f.title)}</button>`).join('');
+ chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('lm-path',b.dataset.f)}catch(e){}render();});
+ const f=F.find(x=>x.id===sel),b=B(f.key),T=S[sel].top;
+ const items=T.map(([id,t],i)=>({href:sel+'/#'+id,title:t,done:!!b['quiz-'+id],nr:i+1}));
+ items.push({href:sel+'/#pruefung',title:'Prüfung',done:!!b.pruefung,ex:1});
+ const nowI=items.findIndex(x=>!x.done);
+ const done=items.filter(x=>x.done).length;
+ pinfo.innerHTML=`<small style="color:var(--mute);font-weight:600">${esc(f.area)}</small><h3>${esc(f.title)}<span style="color:#FF6A1A">.</span></h3><p>${done} von ${items.length} Stationen geschafft${nowI<0?' · alles erledigt!':''}</p>${nowI>=0?`<a class="btn" href="${items[nowI].href}">${items[nowI].ex?'Prüfung starten':'Weiter: '+esc(items[nowI].title)}</a>`:`<a class="btn" href="${sel}/#spiele">Zu den Spielen</a>`}`;
+ const XS=[30,170,50,180,40,160,60,175],H=104;
+ const pos=items.map((x,i)=>({x:XS[i%XS.length],y:i*H}));
+ path.style.height=(items.length*H)+'px';
+ const c=pos.map((p,i)=>({x:p.x+(i===nowI?42:32),y:p.y+(i===nowI?42:32)}));
+ let seg='';for(let i=1;i<c.length;i++){const a=c[i-1],z=c[i],m=(a.y+z.y)/2;
+  seg+=`<path d="M${a.x} ${a.y} C${a.x} ${m} ${z.x} ${m} ${z.x} ${z.y}" fill="none" stroke="${items[i-1].done?'#FF6A1A':'#34373C'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>`}
+ path.innerHTML=`<svg class="ln" width="340" height="${items.length*H}" aria-hidden="true">${seg}</svg>`+items.map((x,i)=>{
+  const st=i===nowI?'now':x.done?'done':'',p=pos[i];
+  const ic=x.ex?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFC24D" stroke-width="2" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8"/></svg>'
+   :i===nowI?'<svg width="32" height="32" viewBox="0 0 24 24" fill="#0A0A0B" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+   :x.done?'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6A1A" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>':x.nr;
+  const sub=x.ex?(x.done?'Pokal geholt':'Pokal + 200 XP'):i===nowI?'Empfohlen · +50 XP':x.done?'Medaille geholt':'Thema '+x.nr;
+  const sz=i===nowI?84:64,rt=p.x>100;
+  return `<a class="node ${st}${x.ex?' ex':''}${rt?' rt':''}" href="${x.href}" style="${rt?`right:${340-p.x-sz}px`:`left:${p.x}px`};top:${p.y}px"><span class="nd">${ic}</span><span class="nl"><b>${esc(x.title)}</b><span>${sub}</span></span></a>`}).join('');
+}
+document.addEventListener('DOMContentLoaded',render);
 }
 </script>
-<script src="nav.js"></script>
 </body>
 </html>

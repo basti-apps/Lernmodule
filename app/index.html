@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,28 +20,30 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;max-wi
 main{padding:36px 0}
 .lead{font-size:18px;max-width:65ch}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 30px}
-.why>div{background:#1e293b;border:2px solid #334155;border-radius:16px;padding:14px 16px}
-.why b{display:block;font-size:26px;margin-bottom:4px}.why span{color:#cbd5e1;font-size:15px}
+.why>div{background:#1A1C1F;border:2px solid #34373C;border-radius:6px;padding:14px 16px}
+.why b{display:block;font-size:26px;margin-bottom:4px}.why span{color:#D6D2CA;font-size:15px}
 .dev{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.dev button{font:inherit;font-weight:600;font-size:15px;border-radius:999px;padding:9px 16px;border:2px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer}
-.dev button[aria-pressed="true"]{border-color:#38bdf8;color:#38bdf8}
+.dev button{font:inherit;font-weight:600;font-size:15px;border-radius:6px;padding:9px 16px;border:2px solid #34373C;background:#1A1C1F;color:#D6D2CA;cursor:pointer}
+.dev button[aria-pressed="true"]{border-color:#FF8A3D;color:#FF8A3D}
 .card{margin-bottom:20px}.card:hover{transform:none!important}.card::before{content:none!important}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid #334155}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid #34373C}
 .steps li:first-child{border-top:0}
-.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;font-weight:700;font-size:18px}
-.steps b{color:#f8fafc}.steps p{margin:4px 0 0}
-.ic{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#38bdf8;font-weight:700;vertical-align:middle;margin:0 2px}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,#FF6A1A,#22c55e);color:#fff;font-weight:700;font-size:18px}
+.steps b{color:#F4F1EC}.steps p{margin:4px 0 0}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;background:#0A0A0B;border:1px solid #34373C;color:#FF8A3D;font-weight:700;vertical-align:middle;margin:0 2px}
 .ic svg{width:18px;height:18px}
 .inst{display:none;margin:6px 0 22px}.inst.on{display:block}
 .inst .btn{width:auto;font-size:17px;padding:13px 24px}
-.ok{display:none;background:#14532d;border:2px solid #22c55e;color:#dcfce7;border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.ok{display:none;background:#14532d;border:2px solid #22c55e;color:#dcfce7;border-radius:6px;padding:14px 18px;margin-bottom:20px}
 .ok.on{display:block}
 .faq h3{margin:18px 0 4px;font-size:18px}.faq p{margin:0 0 6px}
 .hide{display:none}
 footer{padding:28px 0;font-size:14px}
 </style>
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../glut.css">
+<script src="../game.js" defer></script>
 </head>
 <body class="fach" data-fach="app">
 <header class="top"><div class="wrap"><a class="logo" href="../"><i></i>Lernmodule</a></div></header>
