@@ -45,7 +45,7 @@ header p{font-size:18px;color:#d8e8ec;max-width:36em;margin:0}
   <h1>Lernen für die Berufsschule</h1>
   <p>Wähle ein Fach. Jedes Fach hat Themen mit Komplett- und Kompakt-Version, Quiz, eine Prüfungssimulation und Lernspiele. Für jedes geschaffte Modul gibt es ein Abzeichen mit deinem Namen.</p>
   <div class="stats"><div><b id="nf"></b><span>Fächer</span></div><div><b id="nb"></b><span>Abzeichen gesammelt</span></div></div>
-  <div class="hubcta"><a class="btn" href="lernstand/">📊 Mein Lernstand</a><a class="btn ghost" href="info/">ℹ️ So funktioniert’s</a><a class="btn ghost" href="app/">📲 Als App installieren</a></div>
+  <div class="hubcta"><a class="btn" href="lernkarten/">🃏 Lernkarten</a><a class="btn ghost" href="lernstand/">📊 Mein Lernstand</a><a class="btn ghost" href="info/">ℹ️ So funktioniert’s</a><a class="btn ghost" href="app/">📲 Als App installieren</a></div>
 </div></header>
 
 <style>
@@ -103,6 +103,9 @@ const F=[
  {id:'pug',href:'pug/',area:'Allgemeinbildung',title:'Politik und Gesellschaft',c:'#3d8a4f',key:'pug-badges',total:9,
   desc:'Duales System, Ausbildungsvertrag, Rechte und Pflichten und Jugendarbeitsschutz.',
   topics:['Das duale Ausbildungssystem','Der Ausbildungsvertrag','Rechte und Pflichten (BBiG)','Jugendarbeitsschutzgesetz'],extra:'Prüfungssimulation · 4 Spiele'},
+ {id:'lk',href:'lernkarten/',area:'Fächerübergreifend',title:'Lernkarten',c:'#0ea5e9',
+  desc:'Karteikarten aus allen Fächern. Was du nicht weißt, kommt öfter dran. Mit Lern-Code auf iPad und iPhone gleich.',
+  topics:['Alle Lernfelder und Fächer','Frage lesen, umdrehen, bewerten','Jeden Tag die fälligen Karten'],extra:'297 Karten · 5 Lernstufen'},
  {id:'tb',href:'tabellenbuch/',area:'Fächerübergreifend',title:'Tabellenbuch-Rallye',c:'#0284c7',key:'tb-badges',total:2,
   desc:'Werte im Tabellenbuch Metall finden. Nur mit dem Stichwort fürs Sachwortverzeichnis, ohne Seitenzahl.',
   topics:['Reibungszahlen','ISO- und Allgemeintoleranzen','Dichte und Streckgrenze','Gewinde und Biegen','Papierformate und Projektion'],extra:'19 Aufgaben · 2 Abzeichen'},
@@ -115,9 +118,9 @@ const card=f=>{
  <div class="body"><p>${f.desc}</p><ul>${f.topics.map(t=>`<li>${t}</li>`).join('')}</ul><div class="meta">${f.extra}</div>
  ${f.total?`<div class="meta">Abzeichen: ${n} von ${f.total}</div><div class="prog"><i style="width:${n/f.total*100}%"></i></div>`:''}
  ${f.soon?'<span class="btn">Bald verfügbar</span>':`<a class="btn" href="${f.href}">Fach öffnen</a>`}</div></div>`};
-const GRP=[['Lernfelder',['lf1','lf2','lf3','lf4']],['Praxis und Zeichnen',['fachpraxis','tz']],['Allgemeinbildung',['deutsch','ethik','pug']],['Extras',['tb']]];
+const GRP=[['Lernfelder',['lf1','lf2','lf3','lf4']],['Praxis und Zeichnen',['fachpraxis','tz']],['Allgemeinbildung',['deutsch','ethik','pug']],['Extras',['lk','tb']]];
 document.getElementById('grid').innerHTML=GRP.map(([g,ids])=>`<h3 class="grp">${g}</h3><div class="grid">${F.filter(f=>ids.includes(f.id)).map(card).join('')}</div>`).join('');
-document.getElementById('nf').textContent=F.filter(f=>!f.soon).length;
+document.getElementById('nf').textContent=F.filter(f=>!f.soon&&!['tb','lk'].includes(f.id)).length;
 document.getElementById('nb').textContent=sum;
 }
 </script>
